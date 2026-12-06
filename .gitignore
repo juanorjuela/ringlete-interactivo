@@ -48,13 +48,10 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 
-# Local source media — never deploy
+# Raw camera dumps only. Do not use **/*.MP4 — on case-insensitive
+# disks (macOS) that pattern also hides optimized src/**/*.mp4 assets.
 public/media_raw/
 media_raw/
-**/*.MP4
-**/*.MOV
-**/*.HEIC
-**/*.heic
 
 # --- añadido en web2027 (2026-12-05) ---
 # Cualquier .env.* queda fuera, salvo la plantilla
