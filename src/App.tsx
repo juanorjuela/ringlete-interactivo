@@ -15,6 +15,7 @@ import PitchPage from './pages/PitchPage';
 import QRMakerPage from './pages/QRMakerPage';
 import ImageConvertorPage from './pages/ImageConvertorPage';
 import RitmazooPage from './pages/RitmazooPage';
+import TexturasPercutivasPage from './pages/TexturasPercutivasPage';
 import ringleteWhite from './icon_ringlete_WHI.webp';
 
 type NavButton = { labelKey: string; view: string };
@@ -638,6 +639,10 @@ function RedirectToLocaleImageConvertor() {
   return <Navigate to={`/${DEFAULT_LOCALE}/image-convertor`} replace />;
 }
 
+function RedirectToLocaleTexturas() {
+  return <Navigate to={`/${DEFAULT_LOCALE}/texturas-percutivas`} replace />;
+}
+
 // Sync i18n and document.lang to URL locale; redirect if invalid
 function LocaleGuard({ children }: { children: React.ReactNode }) {
   const { locale } = useParams<{ locale: string }>();
@@ -673,10 +678,7 @@ function App() {
       <Route path="/pitch" element={<RedirectToLocale />} />
       <Route path="/qr-maker" element={<RedirectToLocaleQrMaker />} />
       <Route path="/image-convertor" element={<RedirectToLocaleImageConvertor />} />
-      <Route
-        path="/texturas-percutivas"
-        element={<Navigate to={`/${DEFAULT_LOCALE}#projects`} replace />}
-      />
+      <Route path="/texturas-percutivas" element={<RedirectToLocaleTexturas />} />
       <Route
         path="/:locale"
         element={
@@ -714,6 +716,14 @@ function App() {
         element={
           <LocaleGuard>
             <ImageConvertorPage />
+          </LocaleGuard>
+        }
+      />
+      <Route
+        path="/:locale/texturas-percutivas"
+        element={
+          <LocaleGuard>
+            <TexturasPercutivasPage />
           </LocaleGuard>
         }
       />

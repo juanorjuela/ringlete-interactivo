@@ -18,7 +18,7 @@ const BASE_URL = process.env.VITE_SITE_URL || process.env.BASE_URL || 'https://r
 const base = BASE_URL.replace(/\/$/, '');
 
 const LOCALES = ['en', 'es', 'de'];
-const PATHS = ['', '/pitch', '/qr-maker'];
+const PATHS = ['', '/pitch', '/qr-maker', '/texturas-percutivas'];
 
 const urls = [];
 for (const locale of LOCALES) {
