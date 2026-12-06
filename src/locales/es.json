@@ -1,0 +1,107 @@
+{
+  "seo": {
+    "siteName": "Ringlete Interactivo",
+    "defaultDescription": "Creamos experiencias interactivas que comunican jugando: arte, tecnología y emoción en soluciones digitales y físicas. Juegos, gamificación y realidad aumentada.",
+    "pitch": {
+      "title": "Pitch",
+      "description": "Ringlete Interactivo—laboratorio de juegos y experiencias digitales. Nuestra visión, problema, solución y hoja de ruta para inversores y socios."
+    }
+  },
+  "nav": {"home":"INICIO//","about":"NOSOTROS//","projects":"PROYECTOS//","contact":"CONTACTO//"},
+  "sections":{"home":{"title":"INICIO//","content":"Bienvenido a Ringlete Interactivo. Creamos experiencias interactivas que comunican jugando, mezclando arte, tecnología y emoción en soluciones digitales y físicas."},"about":{"title":"NOSOTROS//","welcome":"Bienvenido a Ringlete Interactivo.","subtitle":"Somos un laboratorio de juegos y un espacio de experiencias digitales.","description":"Convertimos ideas en experiencias que emocionan, sorprenden y conectan. El arte, la tecnología y la narrativa se unen en proyectos interactivos, gamificados y de realidad aumentada. Cada proyecto es un juego, cada resultado una experiencia memorable."},"projects":{"title":"PROYECTOS//","subtitle":"Desde experiencias interactivas hasta gamificación y realidad aumentada, cada mundo invita al juego, la exploración y la maravilla.","description":"Cada proyecto de Ringlete es una misión única, su propio universo con múltiples niveles de creatividad. Desde experiencias interactivas hasta gamificación y realidad aumentada, cada mundo invita al juego, la exploración y la maravilla."},"contact":{"title":"CONTACTO//","description":"¿Quieres colaborar o tienes una idea? Siempre estamos abiertos a nuevos proyectos y desafíos creativos."}},
+  "contactForm":{"name":"Nombre","email":"Correo electrónico","message":"Mensaje","namePlaceholder":"Tu nombre","emailPlaceholder":"tu@correo.com","messagePlaceholder":"Tu mensaje...","submit":"¡Juguemos!","sending":"Enviando…","success":"¡Gracias! Te responderemos pronto.","error":"Algo salió mal."},
+  "qrMaker": {
+    "seo": {
+      "title": "QR Maker",
+      "description": "Crea códigos QR para cualquier link y descárgalos en SVG y PNG."
+    },
+    "title": "QR-MAKER//",
+    "subtitle": "Pega un link y genera un código QR listo para descargar en SVG y PNG.",
+    "back": "VOLVER//",
+    "form": {
+      "linkLabel": "LINK//",
+      "linkPlaceholder": "https://… (o pega un dominio sin https)",
+      "size": "TAMAÑO (PX)//",
+      "margin": "MARGEN//",
+      "logo": "IMAGEN CENTRAL//",
+      "logoHint": "Sube PNG, JPG, WEBP o SVG. Se agrega un marco cuadrado blanco para mejorar legibilidad.",
+      "logoRemove": "QUITAR//",
+      "logoSize": "TAMAÑO LOGO (%)//",
+      "logoSizeValue": "{{value}}% del ancho del QR",
+      "eccHigh": "Modo logo activo: se aplica corrección alta (H) automáticamente.",
+      "generate": "GENERAR//",
+      "generating": "GENERANDO…//"
+    },
+    "preview": {
+      "title": "VISTA PREVIA//",
+      "empty": "Aún no hay QR generado.",
+      "placeholder": "Tu QR aparecerá aquí.",
+      "logoEnabled": "Imagen central incluida."
+    },
+    "download": {
+      "png": "DESCARGAR PNG//",
+      "svg": "DESCARGAR SVG//"
+    },
+    "errors": {
+      "empty": "Inserta un link para generar el QR.",
+      "invalid": "El link no parece válido. Revisa e inténtalo de nuevo.",
+      "generate": "No se pudo generar el QR. Inténtalo de nuevo.",
+      "logoType": "Tipo de imagen no compatible. Usa PNG, JPG, WEBP o SVG.",
+      "logoSize": "La imagen es demasiado grande. El tamaño máximo es 4 MB.",
+      "logoRead": "No se pudo leer la imagen seleccionada. Prueba otro archivo.",
+      "logoApply": "No se pudo aplicar el logo. Se generó un QR sin logo."
+    },
+    "tip": "Tip: si pegas un dominio sin https (ej: ringlete-interactivo.web.app), se asumirá https:// automáticamente."
+  },
+  "imageConvertor": {
+    "seo": {
+      "title": "Image Convertor",
+      "description": "Convierte múltiples imágenes a WebP y descárgalas en un solo archivo ZIP."
+    },
+    "title": "IMAGE-CONVERTOR//",
+    "subtitle": "Sube múltiples imágenes (incluyendo HEIC) y conviértelas a WebP en un solo lote.",
+    "back": "VOLVER//",
+    "form": {
+      "uploadLabel": "IMÁGENES//",
+      "uploadHint": "Soporta: JPG, PNG, WEBP, GIF, BMP, SVG, HEIC, HEIF. Máximo 60 archivos y 250 MB en total.",
+      "quality": "CALIDAD WEBP//",
+      "qualityValue": "{{value}}%",
+      "maxDimension": "DIMENSIÓN MÁXIMA (PX)//",
+      "convert": "CONVERTIR A WEBP//",
+      "converting": "CONVIRTIENDO…//",
+      "clear": "LIMPIAR//"
+    },
+    "summary": {
+      "selected": "Archivos seleccionados: {{count}}",
+      "totalSize": "Tamaño total de entrada: {{mb}} MB",
+      "progress": "Progreso: {{current}} / {{total}}",
+      "done": "Listo: {{success}} convertidos, {{failed}} fallaron"
+    },
+    "results": {
+      "title": "RESULTADOS//",
+      "empty": "Aún no hay conversiones.",
+      "success": "OK",
+      "failed": "FALLÓ"
+    },
+    "download": {
+      "zip": "DESCARGAR ZIP//"
+    },
+    "errors": {
+      "empty": "Selecciona al menos una imagen primero.",
+      "fileLimit": "Seleccionaste demasiados archivos. Máximo: {{limit}}.",
+      "totalSize": "El tamaño total es demasiado grande. Máximo: {{maxMb}} MB.",
+      "unsupported": "Tipo de archivo no soportado: {{file}}.",
+      "browser": "Tu navegador no soporta las APIs necesarias para la conversión.",
+      "convert": "No se pudo convertir este archivo.",
+      "noSuccess": "No se pudo convertir ningún archivo."
+    }
+  },
+  "footer": {
+    "copyright": "© Ringlete Interactivo todos los derechos reservados //",
+    "tools": {
+      "label": "Herramientas internas",
+      "qrMaker": "generador qr",
+      "imageConvertor": "convertidor de imágenes"
+    }
+  }
+}

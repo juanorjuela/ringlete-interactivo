@@ -47,3 +47,25 @@ yarn-error.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# Local source media — never deploy
+public/media_raw/
+media_raw/
+**/*.MP4
+**/*.MOV
+**/*.HEIC
+**/*.heic
+
+# --- añadido en web2027 (2026-12-05) ---
+# Cualquier .env.* queda fuera, salvo la plantilla
+.env.*
+!.env.example
+# Artefactos generados por `tsc -b` a partir de vite.config.ts
+vite.config.js
+vite.config.d.ts
+# Cache de TypeScript
+tsconfig*.tsbuildinfo
+# Backups / comprimidos nunca a git
+*.zip
+# Reglas locales de Cursor (la de deploy automático NO se versiona)
+.cursor/

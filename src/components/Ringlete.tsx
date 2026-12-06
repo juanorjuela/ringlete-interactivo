@@ -1,3 +1,7 @@
+/**
+ * Main background animation: layered pinwheel logos with timeline breathing,
+ * mouse nudge, and scroll-linked scale. See Ringlete.audit.md for audit and polish plan.
+ */
 import { useEffect, useState, useRef } from 'react';
 import ringleteWhite from '../icon_ringlete_WHI.webp';
 import ringleteOrange from '../icon_ringlete_ORG.webp';
@@ -137,16 +141,16 @@ export const Ringlete = ({ initialWhiteRotation = 0 }: RingleteProps) => {
   }, []);
 
   // Compute the largest layer size for the drag area
-  const logoSize = Math.max(pinkSize, purpleSize, yellowSize, blueSize, orangeSize, 300);
+  const logoSize = Math.max(pinkSize, purpleSize, yellowSize, blueSize, orangeSize, 300)*2;
 
   return (
-    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none" style={{ touchAction: 'none' }}>
-      {/* Animated logo group, now static and non-draggable */}
+    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" style={{ touchAction: 'none' }}>
+      {/* Animated logo group: center at 75% from top (25% lower than 50%) so it reads as screen center */}
       <div
         style={{
           position: 'absolute',
           left: '50%',
-          top: '50%',
+          top: '75%',
           width: logoSize,
           height: logoSize,
           transform: `translate(-50%, -50%)`,
@@ -259,6 +263,7 @@ export const Ringlete = ({ initialWhiteRotation = 0 }: RingleteProps) => {
             mixBlendMode: 'normal',
             pointerEvents: 'none',
             touchAction: 'none',
+            filter: 'drop-shadow(0 0 40px rgba(0, 0, 0, 0.5))',
           }}
           draggable={false}
         />

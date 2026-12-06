@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ringlete-interactivo.web.app/sitemap.xml

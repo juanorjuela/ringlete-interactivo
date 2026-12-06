@@ -20,6 +20,8 @@ Aplicación web interactiva desarrollada con React, TailwindCSS y Firebase.
 
 ## 📦 Instalación
 
+> **Hosting storage rule:** Never put raw video/photos in `public/`. The production build (`dist/`) must stay under **50 MB** — enforced by `scripts/check-dist-size.js`. Large media belongs in Cloud Storage or an external CDN, not Firebase Hosting.
+
 1. Clona el repositorio:
 ```bash
 git clone https://github.com/juanorjuela/ringlete-interactivo.git

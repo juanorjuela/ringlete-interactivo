@@ -1,23 +1,26 @@
 #root {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
   margin: 0;
   padding: 0;
   text-align: center;
-  overflow: hidden;
+  overflow-y: clip;
+  overflow-x: clip;
+  scroll-snap-type: y mandatory;
   background-color: #000000;
   color: white;
   position: relative;
+  max-height: 405vh;
 }
 
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   background-color: #000000 !important;
   color: white;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .logo {
@@ -39,6 +42,15 @@ html, body {
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes rotate-counterclockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
   }
 }
 
@@ -84,4 +96,31 @@ html, body {
   box-shadow: 
     0 8px 40px rgba(255, 255, 255, 0.4),
     inset 0 0 2px 2px rgba(255, 255, 255, 0.4);
+}
+
+.project-link {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  cursor: pointer;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 2;
+}
+
+.project-link:visited {
+  color: #b6ff00;
+  pointer-events: auto !important;
+}
+
+.project-link:hover {
+  color: #8b5cf6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  pointer-events: auto !important;
+}
+
+.project-link:active,
+.project-link:focus-visible {
+  pointer-events: auto !important;
 }
