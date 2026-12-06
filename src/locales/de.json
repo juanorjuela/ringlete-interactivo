@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "siteName": "Ringlete Interactivo",
+    "defaultDescription": "Wir schaffen interaktive Erlebnisse, die durch Spiel kommunizieren—Kunst, Technologie und Emotion in digitalen und physischen Lösungen. Spiele, Gamification und Augmented Reality.",
+    "pitch": {
+      "title": "Pitch",
+      "description": "Ringlete Interactivo—Spielelabor und digitale Erlebnisse. Unsere Vision, Problem, Lösung und Roadmap für Investoren und Partner."
+    }
+  },
+  "nav": {"home":"STARTSEITE","about":"ÜBER UNS","projects":"PROJEKTE","contact":"KONTAKT"},
+  "sections":{"home":{"title":"STARTSEITE","content":"Willkommen bei Ringlete Interactivo. Wir schaffen interaktive Erlebnisse, die durch Spiel kommunizieren und Kunst, Technologie und Emotion in digitalen und physischen Lösungen verbinden."},"about":{"title":"ÜBER UNS","welcome":"Willkommen bei Ringlete Interactivo.","subtitle":"Wir sind ein Spielelabor und ein Spielplatz für digitale Erlebnisse.","description":"Wir verwandeln Ideen in Erlebnisse, die begeistern, überraschen und verbinden. Kunst, Technologie und Storytelling kommen in interaktiven, gamifizierten und Augmented-Reality-Projekten zusammen. Jedes Projekt ist ein Spiel, jedes Ergebnis ein unvergessliches Erlebnis."},"projects":{"title":"PROJEKTE","subtitle":"Von interaktiven Erlebnissen bis hin zu Gamification und Augmented Reality lädt jede Welt zum Spielen, Erkunden und Staunen ein.","description":"Jedes Ringlete-Projekt ist eine einzigartige Mission, sein eigenes Universum mit mehreren Kreativitätsebenen. Von interaktiven Erlebnissen bis hin zu Gamification und Augmented Reality lädt jede Welt zum Spielen, Erkunden und Staunen ein."},"contact":{"title":"KONTAKT","description":"Möchten Sie zusammenarbeiten oder haben Sie eine Idee? Wir sind immer offen für neue Projekte und kreative Herausforderungen."}},
+  "contactForm":{"name":"Name","email":"E-Mail","message":"Nachricht","namePlaceholder":"Ihr Name","emailPlaceholder":"ihre@email.com","messagePlaceholder":"Ihre Nachricht...","submit":"Lass uns spielen!","sending":"Wird gesendet…","success":"Danke! Wir melden uns bald bei Ihnen.","error":"Etwas ist schief gelaufen."},
+  "qrMaker": {
+    "seo": {
+      "title": "QR Maker",
+      "description": "Erstelle QR-Codes für jeden Link und lade sie als SVG und PNG herunter."
+    },
+    "title": "QR-MAKER//",
+    "subtitle": "Füge einen Link ein und erstelle einen QR-Code zum Download als SVG und PNG.",
+    "back": "ZURÜCK//",
+    "form": {
+      "linkLabel": "LINK//",
+      "linkPlaceholder": "https://… (oder Domain ohne https einfügen)",
+      "size": "GRÖSSE (PX)//",
+      "margin": "RAND//",
+      "generate": "ERSTELLEN//",
+      "generating": "WIRD ERSTELLT…//"
+    },
+    "preview": {
+      "title": "VORSCHAU//",
+      "empty": "Noch kein QR erstellt.",
+      "placeholder": "Dein QR erscheint hier."
+    },
+    "download": {
+      "png": "PNG LADEN//",
+      "svg": "SVG LADEN//"
+    },
+    "errors": {
+      "empty": "Füge einen Link ein, um den QR zu erstellen.",
+      "invalid": "Der Link scheint ungültig zu sein. Bitte prüfen und erneut versuchen.",
+      "generate": "QR konnte nicht erstellt werden. Bitte erneut versuchen."
+    },
+    "tip": "Tipp: Wenn du eine Domain ohne https einfügst (z. B. ringlete-interactivo.web.app), nehmen wir automatisch https:// an."
+  },
+  "footer":{"copyright":"© Ringlete Interactivo alle Rechte vorbehalten"}
+}

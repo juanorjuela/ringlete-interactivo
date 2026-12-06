@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "siteName": "Ringlete Interactivo",
+    "defaultDescription": "Creamos experiencias interactivas que comunican jugando: arte, tecnología y emoción en soluciones digitales y físicas. Juegos, gamificación y realidad aumentada.",
+    "pitch": {
+      "title": "Pitch",
+      "description": "Ringlete Interactivo—laboratorio de juegos y experiencias digitales. Nuestra visión, problema, solución y hoja de ruta para inversores y socios."
+    }
+  },
+  "nav": {"home":"INICIO//","about":"NOSOTROS//","projects":"PROYECTOS//","contact":"CONTACTO//"},
+  "sections":{"home":{"title":"INICIO//","content":"Bienvenido a Ringlete Interactivo. Creamos experiencias interactivas que comunican jugando, mezclando arte, tecnología y emoción en soluciones digitales y físicas."},"about":{"title":"NOSOTROS//","welcome":"Bienvenido a Ringlete Interactivo.","subtitle":"Somos un laboratorio de juegos y un espacio de experiencias digitales.","description":"Convertimos ideas en experiencias que emocionan, sorprenden y conectan. El arte, la tecnología y la narrativa se unen en proyectos interactivos, gamificados y de realidad aumentada. Cada proyecto es un juego, cada resultado una experiencia memorable."},"projects":{"title":"PROYECTOS//","subtitle":"Desde experiencias interactivas hasta gamificación y realidad aumentada, cada mundo invita al juego, la exploración y la maravilla.","description":"Cada proyecto de Ringlete es una misión única, su propio universo con múltiples niveles de creatividad. Desde experiencias interactivas hasta gamificación y realidad aumentada, cada mundo invita al juego, la exploración y la maravilla."},"contact":{"title":"CONTACTO//","description":"¿Quieres colaborar o tienes una idea? Siempre estamos abiertos a nuevos proyectos y desafíos creativos."}},
+  "contactForm":{"name":"Nombre","email":"Correo electrónico","message":"Mensaje","namePlaceholder":"Tu nombre","emailPlaceholder":"tu@correo.com","messagePlaceholder":"Tu mensaje...","submit":"¡Juguemos!","sending":"Enviando…","success":"¡Gracias! Te responderemos pronto.","error":"Algo salió mal."},
+  "qrMaker": {
+    "seo": {
+      "title": "QR Maker",
+      "description": "Crea códigos QR para cualquier link y descárgalos en SVG y PNG."
+    },
+    "title": "QR-MAKER//",
+    "subtitle": "Pega un link y genera un código QR listo para descargar en SVG y PNG.",
+    "back": "VOLVER//",
+    "form": {
+      "linkLabel": "LINK//",
+      "linkPlaceholder": "https://… (o pega un dominio sin https)",
+      "size": "TAMAÑO (PX)//",
+      "margin": "MARGEN//",
+      "generate": "GENERAR//",
+      "generating": "GENERANDO…//"
+    },
+    "preview": {
+      "title": "VISTA PREVIA//",
+      "empty": "Aún no hay QR generado.",
+      "placeholder": "Tu QR aparecerá aquí."
+    },
+    "download": {
+      "png": "DESCARGAR PNG//",
+      "svg": "DESCARGAR SVG//"
+    },
+    "errors": {
+      "empty": "Inserta un link para generar el QR.",
+      "invalid": "El link no parece válido. Revisa e inténtalo de nuevo.",
+      "generate": "No se pudo generar el QR. Inténtalo de nuevo."
+    },
+    "tip": "Tip: si pegas un dominio sin https (ej: ringlete-interactivo.web.app), se asumirá https:// automáticamente."
+  },
+  "footer":{"copyright":"© Ringlete Interactivo todos los derechos reservados //"}
+}

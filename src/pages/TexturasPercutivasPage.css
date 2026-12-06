@@ -1,0 +1,103 @@
+.tp-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #070b12;
+}
+
+.tp-tile {
+  border: 2px solid #000 !important;
+  transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+  will-change: transform, filter;
+}
+
+.tp-media-button {
+  padding: 0 !important;
+  background-color: #000 !important;
+}
+
+.tp-grid-cell {
+  width: 200px !important;
+  height: 200px !important;
+  min-width: 200px !important;
+  min-height: 200px !important;
+  max-width: 200px !important;
+  max-height: 200px !important;
+}
+
+.tp-text-grid-cell {
+  width: 400px !important;
+  height: 400px !important;
+  min-width: 400px !important;
+  min-height: 400px !important;
+  max-width: 400px !important;
+  max-height: 400px !important;
+}
+
+.tp-text-content {
+  padding: 18px;
+  font-size: 10px;
+  background: #02060d;
+}
+
+.tp-media-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.tp-media-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.tp-color-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tp-tile:hover {
+  transform: scale(1.04);
+  filter: brightness(1.07);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.tp-placeholder {
+  position: relative;
+  overflow: hidden;
+}
+
+.tp-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.12) 50%, transparent 80%);
+  animation: tp-shimmer 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes tp-shimmer {
+  from {
+    transform: translateX(-90%);
+  }
+  to {
+    transform: translateX(90%);
+  }
+}
+
+@media (max-width: 1023px) {
+  .tp-tile:hover {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+
+}
