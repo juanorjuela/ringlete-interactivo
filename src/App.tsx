@@ -6,7 +6,7 @@ import { Routes, Route, useLocation, useParams, Navigate } from 'react-router-do
 import { useTranslation } from 'react-i18next';
 import './App.css';
 
-import { DEFAULT_LOCALE, isSupportedLocale } from './i18n/config';
+import { DEFAULT_LOCALE, isSupportedLocale, resolveVisitorLocale } from './i18n/config';
 import Ringlete from './components/Ringlete';
 import ContactForm from './components/ContactForm';
 import LanguageSwitcher from './components/LanguageSwitcher';
@@ -624,23 +624,11 @@ function MainPage() {
   );
 }
 
-// Redirect root and /pitch to default locale for SEO-friendly URLs
-function RedirectToLocale() {
+// URLs without a locale (/, /pitch, /qr-maker, ...) go to the visitor's language:
+// explicit switcher choice, else browser language (es/en/de), else Spanish.
+function RedirectToLocale({ suffix = '' }: { suffix?: string }) {
   const location = useLocation();
-  const to = location.pathname === '/pitch' ? `/${DEFAULT_LOCALE}/pitch` : `/${DEFAULT_LOCALE}`;
-  return <Navigate to={to} replace />;
-}
-
-function RedirectToLocaleQrMaker() {
-  return <Navigate to={`/${DEFAULT_LOCALE}/qr-maker`} replace />;
-}
-
-function RedirectToLocaleImageConvertor() {
-  return <Navigate to={`/${DEFAULT_LOCALE}/image-convertor`} replace />;
-}
-
-function RedirectToLocaleTexturas() {
-  return <Navigate to={`/${DEFAULT_LOCALE}/texturas-percutivas`} replace />;
+  return <Navigate to={`/${resolveVisitorLocale()}${suffix}${location.search}${location.hash}`} replace />;
 }
 
 // Sync i18n and document.lang to URL locale; redirect if invalid
@@ -649,17 +637,19 @@ function LocaleGuard({ children }: { children: React.ReactNode }) {
   const { i18n } = useTranslation();
   const location = useLocation();
   const isPitch = location.pathname.endsWith('/pitch');
-
-  if (!locale || !isSupportedLocale(locale)) {
-    const fallback = isPitch ? `/${DEFAULT_LOCALE}/pitch` : `/${DEFAULT_LOCALE}`;
-    return <Navigate to={fallback} replace />;
-  }
+  const validLocale = locale && isSupportedLocale(locale) ? locale : null;
 
   useEffect(() => {
-    i18n.changeLanguage(locale);
-    localStorage.setItem('language', locale);
-    document.documentElement.lang = locale;
-  }, [locale, i18n]);
+    if (!validLocale) return;
+    i18n.changeLanguage(validLocale);
+    document.documentElement.lang = validLocale;
+  }, [validLocale, i18n]);
+
+  if (!validLocale) {
+    const fallbackLocale = resolveVisitorLocale();
+    const fallback = isPitch ? `/${fallbackLocale}/pitch` : `/${fallbackLocale}`;
+    return <Navigate to={fallback} replace />;
+  }
 
   return (
     <>
@@ -675,10 +665,11 @@ function App() {
   return (
     <Routes location={location}>
       <Route path="/" element={<RedirectToLocale />} />
-      <Route path="/pitch" element={<RedirectToLocale />} />
-      <Route path="/qr-maker" element={<RedirectToLocaleQrMaker />} />
-      <Route path="/image-convertor" element={<RedirectToLocaleImageConvertor />} />
-      <Route path="/texturas-percutivas" element={<RedirectToLocaleTexturas />} />
+      <Route path="/pitch" element={<RedirectToLocale suffix="/pitch" />} />
+      <Route path="/qr-maker" element={<RedirectToLocale suffix="/qr-maker" />} />
+      <Route path="/image-convertor" element={<RedirectToLocale suffix="/image-convertor" />} />
+      <Route path="/texturas-percutivas" element={<RedirectToLocale suffix="/texturas-percutivas" />} />
+      <Route path="/ritmazoo" element={<RedirectToLocale suffix="/ritmazoo" />} />
       <Route
         path="/:locale"
         element={
