@@ -5,6 +5,13 @@
     "pitch": {
       "title": "Pitch",
       "description": "Ringlete Interactivo—Spielelabor und digitale Erlebnisse. Unsere Vision, Problem, Lösung und Roadmap für Investoren und Partner."
+    },
+    "texturas": {
+      "title": "Texturas Percutivas",
+      "description": "Experiencia electro-acústica improvisada en tiempo real. Disponible para festivales, programas culturales y eventos especiales."
+    },
+    "ritmazoo": {
+      "title": "Ritmazoo"
     }
   },
   "nav": {"home":"STARTSEITE","about":"ÜBER UNS","projects":"PROJEKTE","contact":"KONTAKT"},

@@ -1,119 +1,34 @@
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { useParams, useLocation } from 'react-router-dom';
-import { SUPPORTED_LOCALES, DEFAULT_LOCALE, isSupportedLocale } from '../i18n/config';
+import { useLocation } from 'react-router-dom';
+import { buildSeoHead, matchSeoRoute, seoTagList } from '../seo/seo';
 
-const BASE_URL = (import.meta.env.VITE_SITE_URL as string) || (typeof window !== 'undefined' ? window.location.origin : '');
-
-function getCanonicalPath(locale: string, isPitch: boolean): string {
-  const path = isPitch ? `/${locale}/pitch` : `/${locale}`;
-  return path;
-}
-
-function getOgLocale(locale: string): string {
-  const map: Record<string, string> = { en: 'en_US', es: 'es_ES', de: 'de_DE' };
-  return map[locale] || locale;
-}
-
+/**
+ * Per-route head tags. The same data is baked into static HTML at build time
+ * (scripts/prerender-seo.mjs) so crawlers that don't run JS see it too.
+ */
 export default function SEOHead() {
-  const { t } = useTranslation();
-  const { locale: paramLocale } = useParams<{ locale: string }>();
+  const { i18n } = useTranslation();
   const location = useLocation();
-  const locale = paramLocale && isSupportedLocale(paramLocale) ? paramLocale : DEFAULT_LOCALE;
-  const isPitch = location.pathname.endsWith('/pitch');
+  const match = matchSeoRoute(location.pathname);
+  if (!match) return null;
 
-  const siteName = t('seo.siteName');
-  const description = isPitch ? t('seo.pitch.description') : t('seo.defaultDescription');
-  const title = isPitch ? `${siteName} | ${t('seo.pitch.title')}` : siteName;
-
-  const canonicalPath = getCanonicalPath(locale, isPitch);
-  const canonicalUrl = BASE_URL ? `${BASE_URL.replace(/\/$/, '')}${canonicalPath}` : '';
-
-  const ogImageUrl = BASE_URL ? `${BASE_URL.replace(/\/$/, '')}/og-image.png` : '';
-  const siteUrl = BASE_URL ? BASE_URL.replace(/\/$/, '') : '';
-
-  const organizationJsonLd = siteUrl
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: siteName,
-        url: siteUrl,
-        logo: siteUrl + '/icon_ringlete_black.svg',
-        sameAs: [
-          'https://www.instagram.com/ringlete_interactivo/',
-          'https://co.linkedin.com/company/ringlete-interactivo',
-        ],
-        contactPoint: {
-          '@type': 'ContactPoint',
-          email: 'ringleteinteractivo@gmail.com',
-          contactType: 'customer service',
-        },
-      }
-    : null;
-
-  const websiteJsonLd = siteUrl
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: siteName,
-        url: siteUrl,
-        description: t('seo.defaultDescription'),
-        inLanguage: [...SUPPORTED_LOCALES],
-      }
-    : null;
+  const t = i18n.getFixedT(match.locale);
+  const head = buildSeoHead({ locale: match.locale, route: match.route, t: (key) => t(key) });
+  const { meta, link } = seoTagList(head);
 
   return (
-    <Helmet>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-
-      {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-
-      {SUPPORTED_LOCALES.map((loc) => {
-        const path = getCanonicalPath(loc, isPitch);
-        const href = BASE_URL ? `${BASE_URL.replace(/\/$/, '')}${path}` : path;
-        return (
-          <link
-            key={loc}
-            rel="alternate"
-            hrefLang={loc}
-            href={href}
-          />
-        );
-      })}
-      {BASE_URL && (
-        <link
-          rel="alternate"
-          hrefLang="x-default"
-          href={`${BASE_URL.replace(/\/$/, '')}${getCanonicalPath(DEFAULT_LOCALE, isPitch)}`}
-        />
-      )}
-
-      {canonicalUrl && (
-        <>
-          <meta property="og:url" content={canonicalUrl} />
-          <meta property="og:type" content="website" />
-          <meta property="og:title" content={title} />
-          <meta property="og:description" content={description} />
-          <meta property="og:locale" content={getOgLocale(locale)} />
-          {SUPPORTED_LOCALES.filter((l) => l !== locale).map((l) => (
-            <meta key={l} property="og:locale:alternate" content={getOgLocale(l)} />
-          ))}
-          {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
-        </>
-      )}
-
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
-
-      {organizationJsonLd && (
-        <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
-      )}
-      {websiteJsonLd && (
-        <script type="application/ld+json">{JSON.stringify(websiteJsonLd)}</script>
-      )}
+    <Helmet htmlAttributes={{ lang: head.lang }}>
+      <title>{head.title}</title>
+      {meta.map((m) => (
+        <meta key={`${m.name ?? m.property}:${m.content}`} {...m} />
+      ))}
+      {link.map((l) => (
+        <link key={`${l.rel}:${l.hreflang ?? ''}`} rel={l.rel} href={l.href} hrefLang={l.hreflang} />
+      ))}
+      {head.jsonLd.map((j, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(j)}</script>
+      ))}
     </Helmet>
   );
 }

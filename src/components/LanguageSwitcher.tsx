@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { isSupportedLocale, SUPPORTED_LOCALES } from '../i18n/config';
+import { isSupportedLocale, PREFERRED_LOCALE_KEY, SUPPORTED_LOCALES } from '../i18n/config';
 
 const LANGUAGE_LABELS: Record<string, string> = {
   en: 'ENG',
@@ -18,6 +18,11 @@ const LanguageSwitcher = () => {
 
   const handleLanguageChange = (langCode: string) => {
     if (!isSupportedLocale(langCode)) return;
+    try {
+      localStorage.setItem(PREFERRED_LOCALE_KEY, langCode);
+    } catch {
+      // ignore: preference just won't persist
+    }
     const parts = location.pathname.split('/').filter(Boolean);
     const hasLocalePrefix = parts.length > 0 && isSupportedLocale(parts[0]);
     const suffix = hasLocalePrefix ? parts.slice(1).join('/') : '';
