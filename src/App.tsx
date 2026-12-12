@@ -54,13 +54,6 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
   if (!overlayRoot) return null;
   return createPortal(
     <>
-      {/* Mobile: solid black header strip so scrolled content doesn't run under the logo */}
-      <div
-        className="rg-mobile-block"
-        aria-hidden="true"
-        style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 150, background: '#000', zIndex: -1, pointerEvents: 'none' }}
-      />
-
       {/* Top-left logo and social (fixed) */}
       <div 
         className="fixed top-8 left-8 z-[99999] flex flex-col items-start" 
