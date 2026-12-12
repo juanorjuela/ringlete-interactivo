@@ -560,6 +560,15 @@ function MainPage() {
               _ritmazoo
             </a>
           </li>
+          <li>
+            <a
+              href={`/${locale}/texturas-percutivas`}
+              className="project-link text-[0.75rem]"
+              style={{ display: 'block' }}
+            >
+              _texturas percutivas
+            </a>
+          </li>
         </ul>
       </Section>
 
