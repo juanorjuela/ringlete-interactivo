@@ -26,6 +26,14 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
   const overlayRoot = typeof window !== 'undefined' ? document.getElementById('ui-overlay-root') : null;
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [hoverColor, setHoverColor] = useState<string>('#fff');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   const NAV_BUTTONS: NavButton[] = [
     { labelKey: 'nav.home', view: 'home' },
@@ -46,10 +54,17 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
   if (!overlayRoot) return null;
   return createPortal(
     <>
+      {/* Mobile: solid black header strip so scrolled content doesn't run under the logo */}
+      <div
+        className="rg-mobile-block"
+        aria-hidden="true"
+        style={{ position: 'fixed', top: 0, left: 0, right: 0, height: 150, background: '#000', zIndex: -1, pointerEvents: 'none' }}
+      />
+
       {/* Top-left logo and social (fixed) */}
       <div 
         className="fixed top-8 left-8 z-[99999] flex flex-col items-start" 
-        style={{ mixBlendMode: 'normal', pointerEvents: 'auto', margin: '3%' }}
+        style={{ position: 'relative', zIndex: 99999, mixBlendMode: 'normal', pointerEvents: 'auto', margin: '3%' }}
       >
         <h1
           className="text-white select-none"
@@ -123,7 +138,7 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
 
       {/* Navigation buttons (fixed, lower left) */}
       <div
-        className="fixed left-0 bottom-5% z-[99999] flex flex-col items-start gap-8"
+        className="rg-desktop-only fixed left-0 bottom-5% z-[99999] flex flex-col items-start gap-8"
         style={{
           position: 'fixed',
           left: 0,
@@ -177,6 +192,72 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
           );
         })}
       </div>
+
+      {/* Mobile: full-screen menu */}
+      {menuOpen && (
+        <div
+          className="rg-mobile-flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('nav.menu', 'MENÚ//')}
+          style={{ position: 'fixed', inset: 0, flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', background: '#000', zIndex: 99995, pointerEvents: 'auto', padding: '0 8vw' }}
+        >
+          {NAV_BUTTONS.map((btn: NavButton) => {
+            const isActive = activeView === btn.view;
+            return (
+              <button
+                key={btn.view}
+                type="button"
+                onClick={() => { setMenuOpen(false); onNavigate(btn.view); }}
+                className="text-left"
+                style={{
+                  fontFamily: 'JetBrains Mono',
+                  fontWeight: 800,
+                  fontStyle: 'italic',
+                  letterSpacing: '0.15em',
+                  fontSize: 28,
+                  lineHeight: 1.2,
+                  padding: '14px 0',
+                  background: 'none',
+                  border: 'none',
+                  color: isActive ? '#fff' : 'rgba(255,255,255,0.6)',
+                  cursor: 'pointer',
+                }}
+              >
+                {t(btn.labelKey)}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Mobile: menu button, lower right within thumb reach */}
+      <button
+        type="button"
+        className="rg-mobile-block"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((o) => !o)}
+        style={{
+          position: 'fixed',
+          right: 16,
+          bottom: 'calc(16px + env(safe-area-inset-bottom))',
+          zIndex: 99999,
+          pointerEvents: 'auto',
+          background: menuOpen ? '#000' : '#fff',
+          color: menuOpen ? '#fff' : '#000',
+          border: '2px solid #fff',
+          fontFamily: 'JetBrains Mono',
+          fontWeight: 300,
+          fontStyle: 'italic',
+          letterSpacing: '0.3em',
+          fontSize: 14.4,
+          height: 48,
+          padding: '0 1.1em',
+          cursor: 'pointer',
+        }}
+      >
+        {menuOpen ? t('nav.close', 'CERRAR//') : t('nav.menu', 'MENÚ//')}
+      </button>
     </>,
     overlayRoot
   );
