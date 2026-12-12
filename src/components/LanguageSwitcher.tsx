@@ -39,6 +39,7 @@ const LanguageSwitcher = () => {
       className="z-[99999] flex items-center gap-2"
       style={{
         position: 'absolute',
+        zIndex: 99999,
         top: '5%',
         right: '5%',
         padding: '10px',
