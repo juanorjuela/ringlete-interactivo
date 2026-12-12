@@ -67,3 +67,11 @@ html, body {
 #ui-overlay-root > * {
   pointer-events: auto !important;
 }
+
+/* Mobile menu: show/hide by breakpoint (plain CSS, Tailwind isn't processed in this build) */
+.rg-mobile-block, .rg-mobile-flex { display: none; }
+@media (max-width: 767px) {
+  .rg-mobile-block { display: block; }
+  .rg-mobile-flex { display: flex; }
+  .rg-desktop-only { display: none !important; }
+}
