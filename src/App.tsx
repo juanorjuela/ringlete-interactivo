@@ -138,7 +138,7 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
 
       {/* Navigation buttons (fixed, lower left) */}
       <div
-        className="rg-desktop-only fixed left-0 bottom-5% z-[99999] flex flex-col items-start gap-8"
+        className="rg-desktop-only rg-nav-rail fixed left-0 bottom-5% z-[99999] flex flex-col items-start gap-8"
         style={{
           position: 'fixed',
           left: 0,
@@ -146,7 +146,7 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
           zIndex: 99999,
           mixBlendMode: 'difference',
           opacity: 1,
-          pointerEvents: 'auto',
+          pointerEvents: 'none',
           width: '100%',
           paddingLeft: 0,
         }}
@@ -173,6 +173,7 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
                 display: 'block',
                 marginTop: 10,
                 border: 'none',
+                pointerEvents: 'auto',
                 textAlign: 'left',
                 background: hoveredIdx === idx ? hoverColor : 'white',
                 color: hoveredIdx === idx ? 'white' : 'black',
@@ -200,8 +201,9 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
           role="dialog"
           aria-modal="true"
           aria-label={t('nav.menu', 'MENÚ//')}
-          style={{ position: 'fixed', inset: 0, flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', background: '#000', zIndex: 99995, pointerEvents: 'auto', padding: '0 8vw' }}
+          style={{ position: 'fixed', inset: 0, flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: '#000', zIndex: 99995, pointerEvents: 'auto', padding: '0 8vw' }}
         >
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
           {NAV_BUTTONS.map((btn: NavButton) => {
             const isActive = activeView === btn.view;
             return (
@@ -228,6 +230,7 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
               </button>
             );
           })}
+          </div>
         </div>
       )}
 
@@ -548,12 +551,15 @@ function MainPage() {
         sectionRef={aboutRef}
         bgColor="bg-black"
         textColor="text-white"
-        contentWrapperClassName="px-8 z-[100000]"
+        contentWrapperClassName="px-8 z-[100000] rg-section-content"
         contentWrapperStyle={{
           position: 'absolute',
           top: '30%',
-          right: '5%',
-          maxWidth: '60%',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 'min(720px, 90vw)',
+          boxSizing: 'border-box',
+          textAlign: 'left',
           backgroundColor: 'rgba(0, 0, 0, 0.5)',
           opacity: 1,
           zIndex: 100000,
@@ -579,12 +585,15 @@ function MainPage() {
         bgColor="bg-black"
         textColor="text-white"
         wrapInParagraph={false}
-        contentWrapperClassName="px-8 z-[100000]"
+        contentWrapperClassName="px-8 z-[100000] rg-section-content"
         contentWrapperStyle={{
           position: 'absolute',
           top: '55%',
-          right: '5%',
-          maxWidth: '60%',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 'min(720px, 90vw)',
+          boxSizing: 'border-box',
+          textAlign: 'left',
           backgroundColor: 'rgba(0, 0, 0, 0.5)',
           opacity: 1,
           zIndex: 100000,
@@ -660,12 +669,15 @@ function MainPage() {
         sectionRef={contactRef}
         bgColor="bg-black"
         textColor="text-white"
-        contentWrapperClassName="px-8 z-[100000]"
+        contentWrapperClassName="px-8 z-[100000] rg-section-content"
         contentWrapperStyle={{
           position: 'absolute',
           top: '80%',
-          right: '5%',
-          maxWidth: '70%',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 'min(720px, 90vw)',
+          boxSizing: 'border-box',
+          textAlign: 'left',
           backgroundColor: 'rgba(0, 0, 0, 0.5)',
           zIndex: 100000,
           padding: '5%',
