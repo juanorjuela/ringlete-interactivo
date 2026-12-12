@@ -61,7 +61,7 @@ const ContactForm = () => {
   };
 
   const inputClasses =
-    'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/40 transition-colors backdrop-blur-sm';
+    'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/40 transition-colors backdrop-blur-sm rg-input';
 
   if (status === 'success') {
     return (
@@ -79,13 +79,13 @@ const ContactForm = () => {
   return (
     <motion.form
       onSubmit={handleSubmit}
-      className="space-y-4"
+      className="space-y-4 rg-form"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
     >
-      <div>
-        <label htmlFor="contact-name" className="block text-white/80 text-xs mb-1 font-outfit">
+      <div className="rg-field">
+        <label htmlFor="contact-name" className="block text-white/80 text-xs mb-1 font-outfit rg-label">
           {t('contactForm.name')}
         </label>
         <motion.input
@@ -103,8 +103,8 @@ const ContactForm = () => {
         />
       </div>
 
-      <div>
-        <label htmlFor="contact-email" className="block text-white/80 text-xs mb-1 font-outfit">
+      <div className="rg-field">
+        <label htmlFor="contact-email" className="block text-white/80 text-xs mb-1 font-outfit rg-label">
           {t('contactForm.email')}
         </label>
         <motion.input
@@ -122,8 +122,8 @@ const ContactForm = () => {
         />
       </div>
 
-      <div>
-        <label htmlFor="contact-message" className="block text-white/80 text-xs mb-1 font-outfit">
+      <div className="rg-field">
+        <label htmlFor="contact-message" className="block text-white/80 text-xs mb-1 font-outfit rg-label">
           {t('contactForm.message')}
         </label>
         <motion.textarea
@@ -142,13 +142,13 @@ const ContactForm = () => {
       </div>
 
       {status === 'error' && errorMessage && (
-        <p className="text-red-400 text-xs font-outfit">{errorMessage}</p>
+        <p className="text-red-400 text-xs font-outfit rg-form-error">{errorMessage}</p>
       )}
 
       <motion.button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full bg-white text-black font-outfit font-medium py-3 px-6 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full bg-white text-black font-outfit font-medium py-3 px-6 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed rg-submit"
         whileHover={status === 'sending' ? undefined : { scale: 1.02 }}
         whileTap={status === 'sending' ? undefined : { scale: 0.98 }}
       >
