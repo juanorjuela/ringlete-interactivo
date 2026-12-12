@@ -6,14 +6,36 @@ import deTranslations from '../locales/de.json';
 
 export const SUPPORTED_LOCALES = ['en', 'es', 'de'] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
-export const DEFAULT_LOCALE: SupportedLocale = 'en';
+/** Fallback when the visitor's browser language is not supported. */
+export const DEFAULT_LOCALE: SupportedLocale = 'es';
+/** Set only when the visitor picks a language in the switcher. */
+export const PREFERRED_LOCALE_KEY = 'preferredLocale';
 
 export function isSupportedLocale(locale: string): locale is SupportedLocale {
   return SUPPORTED_LOCALES.includes(locale as SupportedLocale);
 }
 
-// Get saved language from localStorage or default to 'en'
-const savedLanguage = localStorage.getItem('language') || DEFAULT_LOCALE;
+/** First supported language from the browser's preference list, else Spanish. */
+export function detectBrowserLocale(): SupportedLocale {
+  if (typeof navigator === 'undefined') return DEFAULT_LOCALE;
+  const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const lang of languages) {
+    const base = (lang || '').toLowerCase().split('-')[0];
+    if (isSupportedLocale(base)) return base;
+  }
+  return DEFAULT_LOCALE;
+}
+
+/** Locale for URLs without one: an explicit choice in the switcher wins, then the browser. */
+export function resolveVisitorLocale(): SupportedLocale {
+  try {
+    const preferred = localStorage.getItem(PREFERRED_LOCALE_KEY);
+    if (preferred && isSupportedLocale(preferred)) return preferred;
+  } catch {
+    // localStorage can be unavailable (private mode); fall through.
+  }
+  return detectBrowserLocale();
+}
 
 i18n
   .use(initReactI18next)
@@ -29,7 +51,8 @@ i18n
         translation: deTranslations,
       },
     },
-    lng: isSupportedLocale(savedLanguage) ? savedLanguage : DEFAULT_LOCALE,
+    // Routes under /:locale call changeLanguage(locale); this is only the initial value.
+    lng: resolveVisitorLocale(),
     fallbackLng: DEFAULT_LOCALE,
     interpolation: {
       escapeValue: false, // React already escapes values

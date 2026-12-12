@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { zipSync } from 'fflate';
@@ -247,20 +246,12 @@ export default function ImageConvertorPage() {
     setIsConverting(false);
   };
 
-  const pageTitle = t('imageConvertor.seo.title');
-  const pageDescription = t('imageConvertor.seo.description');
 
   const successCount = results.filter((result) => result.status === 'success').length;
   const failureCount = results.filter((result) => result.status === 'error').length;
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
-
       <header className="w-full px-6 py-6 flex items-center justify-between">
         <div className="flex flex-col gap-1">
           <h1 className="font-[JetBrains Mono] tracking-widest text-sm md:text-base select-none">{t('imageConvertor.title')}</h1>

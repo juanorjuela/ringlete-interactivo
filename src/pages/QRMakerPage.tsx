@@ -1,6 +1,5 @@
 import { type ChangeEvent, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import QRCode from 'qrcode';
 
@@ -254,18 +253,10 @@ export default function QRMakerPage() {
     }
   };
 
-  const pageTitle = t('qrMaker.seo.title');
-  const pageDescription = t('qrMaker.seo.description');
   const homePath = locale ? `/${locale}` : '/';
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
-
       <header className="w-full px-6 py-6 flex items-center justify-between">
         <div className="flex flex-col gap-1">
           <h1 className="font-[JetBrains Mono] tracking-widest text-sm md:text-base select-none">

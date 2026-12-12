@@ -5,6 +5,13 @@
     "pitch": {
       "title": "Pitch",
       "description": "Ringlete Interactivo—laboratorio de juegos y experiencias digitales. Nuestra visión, problema, solución y hoja de ruta para inversores y socios."
+    },
+    "texturas": {
+      "title": "Texturas Percutivas",
+      "description": "Experiencia electro-acústica improvisada en tiempo real. Disponible para festivales, programas culturales y eventos especiales."
+    },
+    "ritmazoo": {
+      "title": "Ritmazoo"
     }
   },
   "nav": {"home":"INICIO//","about":"NOSOTROS//","projects":"PROYECTOS//","contact":"CONTACTO//"},
