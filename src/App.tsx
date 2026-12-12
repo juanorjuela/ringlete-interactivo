@@ -138,7 +138,7 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
 
       {/* Navigation buttons (fixed, lower left) */}
       <div
-        className="rg-desktop-only fixed left-0 bottom-5% z-[99999] flex flex-col items-start gap-8"
+        className="rg-desktop-only rg-nav-rail fixed left-0 bottom-5% z-[99999] flex flex-col items-start gap-8"
         style={{
           position: 'fixed',
           left: 0,
@@ -146,7 +146,7 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
           zIndex: 99999,
           mixBlendMode: 'difference',
           opacity: 1,
-          pointerEvents: 'auto',
+          pointerEvents: 'none',
           width: '100%',
           paddingLeft: 0,
         }}
@@ -173,6 +173,7 @@ function NavigationOverlay({ onNavigate, activeView }: { onNavigate: (view: stri
                 display: 'block',
                 marginTop: 10,
                 border: 'none',
+                pointerEvents: 'auto',
                 textAlign: 'left',
                 background: hoveredIdx === idx ? hoverColor : 'white',
                 color: hoveredIdx === idx ? 'white' : 'black',
