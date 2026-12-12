@@ -1,13 +1,5 @@
-@font-face {
-  font-family: 'Forced SQUARE';
-  src: url('./FORCED SQUARE.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 html, body, #root, * {
-  font-family: 'Forced SQUARE', monospace !important;
+  font-family: 'JetBrains Mono', monospace !important;
 }
 
 @tailwind base;
@@ -20,17 +12,28 @@ html, body, #root, * {
   }
 }
 
-/* Force fullscreen black background and no scroll on all browsers */
-html, body, #root {
+/* Force fullscreen black background and smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
   width: 100vw !important;
-  height: 100vh !important;
   min-width: 100vw !important;
-  min-height: 100vh !important;
   background: #000 !important;
-  overflow: hidden !important;
-  position: relative !important;
   margin: 0 !important;
   padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+#root {
+  width: 100% !important;
+  min-height: 100vh !important;
+  background: #000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
 }
 
 @layer components {

@@ -47,3 +47,22 @@ yarn-error.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# Raw camera dumps only. Do not use **/*.MP4 — on case-insensitive
+# disks (macOS) that pattern also hides optimized src/**/*.mp4 assets.
+public/media_raw/
+media_raw/
+
+# --- añadido en web2027 (2026-12-05) ---
+# Cualquier .env.* queda fuera, salvo la plantilla
+.env.*
+!.env.example
+# Artefactos generados por `tsc -b` a partir de vite.config.ts
+vite.config.js
+vite.config.d.ts
+# Cache de TypeScript
+tsconfig*.tsbuildinfo
+# Backups / comprimidos nunca a git
+*.zip
+# Reglas locales de Cursor (la de deploy automático NO se versiona)
+.cursor/

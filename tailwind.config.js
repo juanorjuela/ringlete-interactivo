@@ -9,6 +9,7 @@ export default {
       fontFamily: {
         'space-grotesk': ['Space Grotesk', 'sans-serif'],
         'outfit': ['Outfit', 'sans-serif'],
+        'jetbrains-mono': ['JetBrains Mono', 'monospace'],
       },
       animation: {
         'spin-slow': 'spin 3s linear infinite',
